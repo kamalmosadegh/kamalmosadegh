@@ -1,12 +1,12 @@
 # Hi, I'm Kamal Mosadegh 👋
 
-**Freelance Developer** — algorithmic trading bots · HTML5 games · data models & forecasting · TradingView indicators
+**Independent Software Engineer — AI Automation & Document Intelligence** — I cut LLM agent token costs 72.5% (measured) · MCP integrations · PDF extraction
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-kamalmosadegh.github.io-38bdf8?style=for-the-badge)](https://kamalmosadegh.github.io)
 [![Email](https://img.shields.io/badge/Email-kamalmosadegh6977@gmail.com-a78bfa?style=for-the-badge)](mailto:kamalmosadegh6977@gmail.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-kamalmosadegh-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/kamalmosadegh/)
 
-I turn briefs into working, verified products — fast. In November 2026 I designed and built **21 complete projects** — an algorithmic Bitcoin trading bot, a statistical forecasting model, a token-valuation model ranking 204 protocols, two complete browser games, a programmatic news-infographic generator, an Android AI bot manager, a high-performance CSV reader, a push-optimal Sokoban solver, a PDF-to-markdown extractor engineered to never silently return wrong content, a tiny generative-text program that writes a calming passage, a tiny stack virtual machine that runs bytecode programs exactly to spec, a patch tool that applies AI-written edits in four formats, a second tiny generative-text program that writes a calming passage about a quiet kitchen, a faster static site generator that builds byte-identical output in about a third of the reference implementation's CPU time, a third tiny generative-text program that writes a passage built to spark curiosity, a cbBTC/USDC breakout trading bot, and four further daily editions of the news poster — 21, 23, 24 and 25 November 2026 — each tested end-to-end and shipped with reproducible results.
+I build independent software tools with measured, reproducible results. My open-source library [TokenSlim](https://github.com/kamalmosadegh/tokenslim) cut LLM agent token costs by 72.5% on a realistic transcript (2,150 → 592 tokens, measured), keeping 55/55 facts in a head-to-head test where Headroom kept 52/55. My focus is AI automation, document intelligence, and MCP integrations — including [pdf-slice](https://github.com/kamalmosadegh/pdf-slice), a PDF-to-Markdown extractor with an MCP server (extract_pdf, verify_pdf) that recovers 100% of words on white, scanned, multilingual and table fixtures with zero silent errors across 26 test groups. I also ship experimental work in algorithmic trading, forecasting, and browser games, listed below alongside the core projects.
 
 > 🚀 **Latest release — TokenSlim:** a zero-dependency Python library + CLI that cuts LLM agent token usage — with verifiable fact-preservation benchmarks (55/55 facts kept at “97.9% vs Headroom in a head-to-head). [Explore the project →](https://github.com/kamalmosadegh/tokenslim)
 
@@ -48,6 +48,6 @@ I turn briefs into working, verified products — fast. In November 2026 I desig
 ![Kamal's GitHub stats](https://github-readme-stats.vercel.app/api?username=kamalmosadegh&show_icons=true&theme=tokyonight)
 ![Top languages](https://github-readme-stats.vercel.app/api/top-langs/?username=kamalmosadegh&layout=compact&theme=tokyonight)
 
-## 📫 Hire me
-Open to freelance projects worldwide (remote). Send a brief — get a plan, a price and a delivery date.
+## 📫 Contact
+Open to project inquiries and collaboration (remote).
 **Email:** kamalmosadegh6977@gmail.com
