@@ -6,7 +6,7 @@
 [![Email](https://img.shields.io/badge/Email-kamalmosadegh6977@gmail.com-a78bfa?style=for-the-badge)](mailto:kamalmosadegh6977@gmail.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-kamalmosadegh-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/kamalmosadegh/)
 
-I build independent software tools with measured, reproducible results. My open-source library [TokenSlim](https://github.com/kamalmosadegh/tokenslim) cut LLM agent token costs by 72.5% on a realistic transcript (2,150 → 592 tokens, measured), keeping 55/55 facts in a head-to-head test where Headroom kept 52/55. My focus is AI automation, document intelligence, and MCP integrations — including [pdf-slice](https://github.com/kamalmosadegh/pdf-slice), a PDF-to-Markdown extractor with an MCP server (extract_pdf, verify_pdf) that recovers 100% of words on white, scanned, multilingual and table fixtures with zero silent errors across 26 test groups. I also ship experimental work in algorithmic trading, forecasting, and browser games, listed below alongside the core projects.
+I build independent software tools with measured, reproducible results. My open-source library [TokenSlim](https://github.com/kamalmosadegh/tokenslim) cut LLM agent token costs by 72.5% on a realistic transcript (2,150 → 592 tokens, measured), keeping 55/55 facts in a head-to-head test where Headroom kept 52/55. My focus is AI automation, document intelligence, and MCP integrations — including [pdf-slice](https://github.com/kamalmosadegh/pdf-slice), a PDF-to-Markdown extractor with an MCP server (extract_pdf, verify_pdf) that recovers 100% of words on white, scanned, multilingual and table fixtures with zero silent errors across 26 test groups. I also ship experimental work in algorithmic trading, forecasting, and browser games, listed below under More experiments.
 
 > 🚀 **Latest release — TokenSlim:** a zero-dependency Python library + CLI that cuts LLM agent token usage — with verifiable fact-preservation benchmarks (55/55 facts kept at “97.9% vs Headroom in a head-to-head). [Explore the project →](https://github.com/kamalmosadegh/tokenslim)
 
@@ -17,27 +17,26 @@ I build independent software tools with measured, reproducible results. My open-
 | Project | What it is | Highlight |
 |---|---|---|
 | [**TokenSlim**](https://github.com/kamalmosadegh/tokenslim) | LLM token reduction library + CLI (Python, zero dependencies) | **55/55 facts kept at “97.9%** vs Headroom 52/55 — every saving ships with a runnable fact-recall check |
-| [**DipCatcher**](https://github.com/kamalmosadegh/dipcatcher) | Algorithmic Bitcoin trading bot (TypeScript) | Backtest: **+$13.67 PnL · 100% win rate · 0.67% max drawdown** |
-| [**TrophyDrift**](https://github.com/kamalmosadegh/trophydrift) | GTA VI trophy-rarity forecaster (Python) | Beat both reference baselines |
-| [**Token Launch Radar**](https://github.com/kamalmosadegh/token-launch-radar) | Token valuation model (TypeScript) | Ranks 204 protocols deterministically |
-| [**VOIDSTORM**](https://github.com/kamalmosadegh/voidstorm) | HTML5 arena shooter — [▶ play](https://kamalmosadegh.github.io/voidstorm/game/) | 5 enemy types + boss, synthesized soundtrack |
-| [**Solmar Bay**](https://github.com/kamalmosadegh/solmar-bay) | Open-world crime game — [▶ play](https://kamalmosadegh.github.io/solmar-bay/game/) | Living city, police AI — built in one day |
-| [**The World in One Picture**](https://github.com/kamalmosadegh/world-in-one-picture) | News infographic generator (Python) | Deterministic daily poster |
-| [**The World in One Picture — 21 Nov**](https://github.com/kamalmosadegh/world-in-one-picture-nov-21) | Daily news poster, 21 Nov 2026 edition (Python) | Mexico captures 'El Chapo Isidro'; tankers hit off Hormuz |
-| [**The World in One Picture — 23 Nov**](https://github.com/kamalmosadegh/world-in-one-picture-nov23) | Daily news poster, 23 Nov 2026 edition (Python) | COP31 collapses; Poland confirms Russian missiles; Trump dares Iran |
-| [**The World in One Picture — 24 Nov**](https://github.com/kamalmosadegh/world-in-one-picture-nov24) | Daily news poster, 24 Nov 2026 edition (Python) | Nvidia reinstates Jensen Huang as CEO; shares +33% |
-| [**The World in One Picture — 25 Nov**](https://github.com/kamalmosadegh/world-in-one-picture-nov25) | Daily news poster, 25 Nov 2026 edition (Python) | Pakistan's first astronaut reaches orbit aboard Shenzhou-24 |
-| [**pdf-slice**](https://github.com/kamalmosadegh/pdf-slice) | PDF extraction — Python, MCP | PDF→markdown that never silently returns wrong content: hash-keyed cache, OCR fallback, provenance metadata |
-| [**BotRoster**](https://github.com/kamalmosadegh/botroster) | AI bot manager — Android app (Kotlin) | A roster of Gemini-powered assistants with chat, connected apps & action approvals |
-| [**Fast CSV Reader**](https://github.com/kamalmosadegh/fast-csv-reader) | Dependency-free CSV reader (JavaScript) | **~7.8× faster** than the reference, byte-identical answers |
-| [**BoxPush**](https://github.com/kamalmosadegh/boxpush) | Push-optimal Sokoban solver (TypeScript) | **All 70 test levels in their exact optimal push counts** |
-| [**Stillwater**](https://github.com/kamalmosadegh/stillwater) | Tiny generative-text program (Python) | Writes a 251-character calming passage, length-guarded to 1–280 chars, deterministic |
-| [**TinyStack**](https://github.com/kamalmosadegh/tinystack) | Tiny stack virtual machine (TypeScript) | **Perfect score on all 40 test programs**, beating the reference implementation |
-| [**mend**](https://github.com/kamalmosadegh/mend) | One patch tool for every AI edit format (TypeScript) | **Perfect score on all 300 checks**, three-tier fuzzy matching, atomic writes |
-| [**Quiet Kitchen**](https://github.com/kamalmosadegh/quiet-kitchen) | Tiny generative-text program (Python) | Writes a 255-character calming passage, length-guarded to 1–280 chars, deterministic |
-| [**PulseTrend**](https://github.com/kamalmosadegh/pulsetrend) | cbBTC/USDC breakout trading bot on 1-minute bars (TypeScript) | **+3.39 USDC net PnL** on a frozen 24h backtest (1,440 bars), positive at 2× fees, 2.45% max drawdown |
-| [**SiteForge**](https://github.com/kamalmosadegh/siteforge) | Faster static site generator (TypeScript) | **~3.3× faster** than the reference, byte-identical output on 12 cases |
-| [**Lighthouse Word**](https://github.com/kamalmosadegh/lighthouse-word) | Tiny generative-text program (Python) | Writes a 188-character passage built to spark curiosity, length-guarded to 1–280 chars, deterministic |
+| [**pdf-slice**](https://github.com/kamalmosadegh/pdf-slice) | PDF extraction — Python, MCP | Recovers 100% of words on white, scanned, multilingual and table fixtures with zero silent errors across 26 test groups — hash-keyed cache, OCR fallback, provenance metadata |
+| [**DriftClean**](https://github.com/kamalmosadegh/driftclean) | AI-agent code drift scorer (TypeScript) | Own source 100, lodash 26, requests 4 — same command, same version; npm `driftclean@0.1.0` |
+
+## 🧪 More experiments
+- [**DipCatcher**](https://github.com/kamalmosadegh/dipcatcher) — backtested Bitcoin dip-buying bot (TypeScript)
+- [**TrophyDrift**](https://github.com/kamalmosadegh/trophydrift) — GTA VI trophy-rarity forecaster (Python)
+- [**Token Launch Radar**](https://github.com/kamalmosadegh/token-launch-radar) — deterministic ranking of 204 tokenised protocols (TypeScript)
+- [**VOIDSTORM**](https://github.com/kamalmosadegh/voidstorm) — HTML5 arena shooter ([▶ play](https://kamalmosadegh.github.io/voidstorm/game/))
+- [**Solmar Bay**](https://github.com/kamalmosadegh/solmar-bay) — open-world crime game ([▶ play](https://kamalmosadegh.github.io/solmar-bay/game/))
+- [**The World in One Picture**](https://github.com/kamalmosadegh/world-in-one-picture) — daily news infographic posters, 5 editions (Python)
+- [**BotRoster**](https://github.com/kamalmosadegh/botroster) — Android manager for Gemini-powered assistants (Kotlin)
+- [**Fast CSV Reader**](https://github.com/kamalmosadegh/fast-csv-reader) — dependency-free CSV reader (JavaScript)
+- [**BoxPush**](https://github.com/kamalmosadegh/boxpush) — push-optimal Sokoban solver (TypeScript)
+- [**Stillwater**](https://github.com/kamalmosadegh/stillwater) — tiny generative-text program (Python)
+- [**TinyStack**](https://github.com/kamalmosadegh/tinystack) — tiny stack virtual machine (TypeScript)
+- [**mend**](https://github.com/kamalmosadegh/mend) — one patch tool for every AI edit format (TypeScript)
+- [**Quiet Kitchen**](https://github.com/kamalmosadegh/quiet-kitchen) — tiny generative-text program (Python)
+- [**PulseTrend**](https://github.com/kamalmosadegh/pulsetrend) — cbBTC/USDC breakout trading bot, backtested (TypeScript)
+- [**SiteForge**](https://github.com/kamalmosadegh/siteforge) — static site generator (TypeScript)
+- [**Lighthouse Word**](https://github.com/kamalmosadegh/lighthouse-word) — tiny generative-text program (Python)
 
 ## 🛒 Products
 - **SEO Audit — AI-Readiness Checker** — Android app that scores any website 0–100 for SEO + AI readiness (llms.txt, AI crawlers, agent cards). Lite free, Pro $19 launch ([Download Lite](https://github.com/kamalmosadegh/seo-audit-lite/releases/download/v1.1/SEOAudit-Lite.apk) · [Project](https://github.com/kamalmosadegh/seo-audit-lite))
