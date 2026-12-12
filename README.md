@@ -6,9 +6,9 @@
 [![Email](https://img.shields.io/badge/Email-kamalmosadegh6977@gmail.com-a78bfa?style=for-the-badge)](mailto:kamalmosadegh6977@gmail.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-kamalmosadegh-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/kamalmosadegh/)
 
-I build independent software tools with measured, reproducible results. My open-source library [TokenSlim](https://github.com/kamalmosadegh/tokenslim) cut LLM agent token costs by 72.5% on a realistic transcript (2,150 → 592 tokens, measured), keeping 55/55 facts in a head-to-head test where Headroom kept 52/55. My focus is AI automation, document intelligence, and MCP integrations — including [pdf-slice](https://github.com/kamalmosadegh/pdf-slice), a PDF-to-Markdown extractor with an MCP server (extract_pdf, verify_pdf) that recovers 100% of words on white, scanned, multilingual and table fixtures with zero silent errors across 26 test groups. I also ship experimental work in algorithmic trading, forecasting, and browser games, listed below under More experiments.
+I build independent software tools with measured, reproducible results. My open-source library [TokenSlim](https://github.com/kamalmosadegh/tokenslim) cut LLM agent token costs by 72.5% on a realistic transcript (2,150 → 592 tokens, measured), keeping 55/55 facts in a head-to-head test where Headroom kept 52/55. My focus is AI automation, document intelligence, and MCP integrations — including [pdf-slice](https://github.com/kamalmosadegh/pdf-slice), a PDF-to-Markdown extractor with an MCP server (extract_pdf, verify_pdf) that scores 84.5 on my six-tool PDF-extraction benchmark — 11.5 points ahead of marker (73.0), with zero silent errors (honest limit: it trails olmOCR on scanned pages). I also ship experimental work in algorithmic trading, forecasting, and browser games, listed below under More experiments.
 
-> 🚀 **Latest release — TokenSlim:** a zero-dependency Python library + CLI that cuts LLM agent token usage — with verifiable fact-preservation benchmarks (55/55 facts kept at “97.9% vs Headroom in a head-to-head). [Explore the project →](https://github.com/kamalmosadegh/tokenslim)
+> 🚀 **Latest release — TokenSlim:** a zero-dependency Python library + CLI that cuts LLM agent token usage — with verifiable fact-preservation benchmarks (55/55 facts kept with a 97.9% token reduction; Headroom kept 52/55 in the same head-to-head). [Explore the project →](https://github.com/kamalmosadegh/tokenslim)
 
 ## 🧰 Tech I work with
 ![Skills](https://skillicons.dev/icons?i=ts,js,python,react,html,css,git,github&theme=dark)
@@ -16,8 +16,8 @@ I build independent software tools with measured, reproducible results. My open-
 ## 🏆 Featured projects
 | Project | What it is | Highlight |
 |---|---|---|
-| [**TokenSlim**](https://github.com/kamalmosadegh/tokenslim) | LLM token reduction library + CLI (Python, zero dependencies) | **55/55 facts kept at “97.9%** vs Headroom 52/55 — every saving ships with a runnable fact-recall check |
-| [**pdf-slice**](https://github.com/kamalmosadegh/pdf-slice) | PDF extraction — Python, MCP | Recovers 100% of words on white, scanned, multilingual and table fixtures with zero silent errors across 26 test groups — hash-keyed cache, OCR fallback, provenance metadata |
+| [**TokenSlim**](https://github.com/kamalmosadegh/tokenslim) | LLM token reduction library + CLI (Python, zero dependencies) | **55/55 facts kept, 97.9% fewer tokens** vs Headroom 52/55 — every saving ships with a runnable fact-recall check |
+| [**pdf-slice**](https://github.com/kamalmosadegh/pdf-slice) | PDF extraction — Python, MCP | Scores **84.5** on a six-tool benchmark, **+11.5 over marker (73.0)**, zero silent errors — hash-keyed cache, OCR fallback, provenance metadata |
 | [**DriftClean**](https://github.com/kamalmosadegh/driftclean) | AI-agent code drift scorer (TypeScript) | Own source 100, lodash 26, requests 4 — same command, same version; npm `driftclean@0.1.0` |
 
 ## 🧪 More experiments
