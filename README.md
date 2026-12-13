@@ -5,7 +5,9 @@
 - **pdf-slice: 84.5** in a six-tool head-to-head, **+11.5** over the best rival, **zero silent errors**. It still loses the olmOCR leg (48.3% vs Docling's 62.9%) on old-scan handwriting and tiny text. Try it: `uvx pdf-slice your-file.pdf`
 - **TokenSlim: 72.5%** LLM agent token cost cut (2,150 → 592 tokens), keeping **55/55 facts** where Headroom kept 52/55.
 
-**Free 48-hour diagnostic.** Send me one PDF your pipeline mangles, or your agent's tool list, and I return a one-page measured report in 48 hours: what is silently wrong, or what your tool definitions cost you, with numbers. Free, no call, capped at 3 per week. If you want the fix built, a fixed-scope pilot is $400, async and in writing.
+**Free 48-hour diagnostic.** Email one PDF your pipeline mangles, or your agent's tool list — or just describe the failure if the file is sensitive. Subject: `diagnostic — [your tool]`. I confirm receipt within 24 hours and return a one-page measured report in 48: what is silently wrong, or what your tool definitions cost you, with numbers. Your file is used only for the report and deleted after. Free, no call, capped at 3 per week.
+
+**How working together looks:** free diagnostic → $400 fixed-scope pilot (credited in full against the build) → $800–1,500 build → $49/$79/$99 monthly maintenance. Async, in writing; pilot paid on delivery of the measured report, DAI or intermediary invoicing. Not for one-off document conversion, or teams that need calls and NDA-first enterprise procurement.
 
 Not for one-off document conversion, or teams that need calls and NDA-first enterprise procurement. The $400 pilot is credited in full against the build if we continue. How it works: async, in writing, fixed scope agreed before work starts, pilot paid on delivery of the measured report, DAI or intermediary invoicing. Every number here is rerunnable — `uvx pdf-slice`, public fixtures, and a credibility ledger that includes the failures.
 
