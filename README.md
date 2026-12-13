@@ -7,6 +7,8 @@
 
 **Free 48-hour diagnostic.** Send me one PDF your pipeline mangles, or your agent's tool list, and I return a one-page measured report in 48 hours: what is silently wrong, or what your tool definitions cost you, with numbers. Free, no call, capped at 3 per week. If you want the fix built, a fixed-scope pilot is $400, async and in writing.
 
+Not for one-off document conversion, or teams that need calls and NDA-first enterprise procurement. The $400 pilot is credited in full against the build if we continue. How it works: async, in writing, fixed scope agreed before work starts, pilot paid on delivery of the measured report, DAI or intermediary invoicing. Every number here is rerunnable — `uvx pdf-slice`, public fixtures, and a credibility ledger that includes the failures.
+
 **One contact path:** kamalmosadegh6977@gmail.com · [LinkedIn](https://www.linkedin.com/in/kamalmosadegh/) · [Site](https://kamalmosadegh.github.io)
 
 ## 🏆 Featured projects
