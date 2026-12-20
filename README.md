@@ -49,9 +49,7 @@ Not for one-off document conversion, or teams that need calls and NDA-first ente
 - **SMC Order Block Pro** — Pine Script v6 ICT / Smart Money indicator for TradingView ([Gumroad](https://6091690025306.gumroad.com/l/smc-order-block-pro))
 - **Faceless Shorts Launch Kit** — Remotion production system for faceless YouTube Shorts ([Gumroad](https://6091690025306.gumroad.com/l/faceless-shorts-launch-kit))
 
-## GitHub stats
-![Kamal's GitHub stats](https://github-readme-stats.vercel.app/api?username=kamalmosadegh&show_icons=true&theme=tokyonight)
-![Top languages](https://github-readme-stats.vercel.app/api/top-langs/?username=kamalmosadegh&layout=compact&theme=tokyonight)
+**Proof ledger:** dated receipts, failures included — https://kamalmosadegh.github.io/proof/
 
 ## Contact
 Free diagnostic, $400 fixed-scope pilot, or collaboration: kamalmosadegh6977@gmail.com. Async, written, fixed-price.
