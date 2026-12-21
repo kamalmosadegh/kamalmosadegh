@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اتاق چت ده‌نفره</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#0f172a;color:#e2e8f0;display:flex;justify-content:center}
+  .wrap{width:100%;max-width:640px;height:100dvh;display:flex;flex-direction:column;padding:12px}
+  h1{font-size:20px;margin:4px 0}
+  .sub{color:#94a3b8;font-size:13px;line-height:1.9}
+  #join{background:#1e293b;border-radius:14px;padding:16px;margin-top:14px}
+  input{width:100%;padding:12px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#e2e8f0;font-size:16px;font-family:inherit}
+  button{padding:12px 18px;border:0;border-radius:10px;background:#2563eb;color:#fff;font-size:16px;cursor:pointer;font-family:inherit}
+  button:disabled{background:#475569;cursor:not-allowed}
+  #join button{width:100%;margin-top:10px}
+  #status{margin-top:10px;font-size:14px;color:#fbbf24;min-height:22px;line-height:1.8}
+  #chat{display:none;flex:1;flex-direction:column;min-height:0}
+  #bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 2px;font-size:14px}
+  #online{color:#4ade80}
+  #copy{background:#334155;font-size:13px;padding:8px 12px}
+  #names{color:#94a3b8;font-size:13px;padding:0 2px 8px;line-height:1.9}
+  #msgs{flex:1;overflow-y:auto;background:#1e293b;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+  .m{max-width:85%;padding:8px 12px;border-radius:14px;background:#334155;line-height:1.9;word-break:break-word;align-self:flex-start}
+  .m.me{background:#2563eb;align-self:flex-end}
+  .m .who{font-size:12px;color:#bfdbfe;font-weight:bold}
+  .m .time{font-size:11px;color:#cbd5e1;opacity:.75;margin-inline-start:6px}
+  .sys{align-self:center;color:#94a3b8;font-size:13px;background:none}
+  #sendbar{display:flex;gap:8px;margin-top:10px}
+  #sendbar input{flex:1}
+  .note{color:#64748b;font-size:12px;line-height:1.9;padding:8px 2px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>اتاق چت ده‌نفره</h1>
+  <div class="sub">رایگان و بدون ثبت‌نام. هرکی این لینک رو داشته باشه می‌تونه وارد بشه؛ حداکثر ۱۰ نفر هم‌زمان.</div>
+
+  <div id="join">
+    <input id="name" maxlength="30" placeholder="اسمت رو بنویس" autocomplete="off">
+    <button id="joinBtn">ورود به اتاق</button>
+    <div id="status"></div>
+  </div>
+
+  <div id="chat">
+    <div id="bar">
+      <span id="online">آنلاین: ۰ از ۱۰</span>
+      <button id="copy">کپی لینک اتاق</button>
+    </div>
+    <div id="names"></div>
+    <div id="msgs"></div>
+    <form id="sendbar">
+      <input id="text" maxlength="500" placeholder="پیامت رو بنویس…" autocomplete="off">
+      <button type="submit">بفرست</button>
+    </form>
+  </div>
+
+  <div class="note">پیام‌ها روی یک سرور عمومی رایگان ردوبدل می‌شن و خصوصی نیستن؛ چیز حساسی اینجا ننویس. تاریخچه ذخیره نمی‌شه، فقط پیام‌های وقتی آنلاینی رو می‌بینی.</div>
+</div>
+
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>
+(function(){
+  var MAX = 10;
+  var params = new URLSearchParams(location.hash.slice(1));
+  var room = params.get('r');
+  if(!room || !/^[a-zA-Z0-9-]{8,64}$/.test(room)){
+    room = Array.from(crypto.getRandomValues(new Uint8Array(9)))
+      .map(function(b){return b.toString(16).padStart(2,'0')}).join('');
+    history.replaceState(null,'','#r='+room);
+  }
+  var base = 'kamal-chat10-' + room;
+  var msgTopic = base + '/msg';
+  var presPrefix = base + '/presence/';
+  var helloTopic = base + '/hello';
+  var myId = Math.random().toString(36).slice(2,12);
+  var myName = '';
+  var client = null, joined = false, heartbeat = null;
+  var people = {}; // id -> {name, ts}
+  var seenMsg = {};
+
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ var d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+  function activePeople(){
+    var now = Date.now(), out = [];
+    for(var id in people){ if(now - people[id].ts < 15000) out.push({id:id, name:people[id].name}); }
+    return out;
+  }
+  function renderOnline(){
+    var list = activePeople();
+    $('online').textContent = 'آنلاین: ' + list.length.toLocaleString('fa-IR') + ' از ۱۰';
+    $('names').textContent = list.map(function(p){ return p.name; }).join('، ');
+  }
+  function addMsg(name, text, ts, mine){
+    var div = document.createElement('div');
+    div.className = 'm' + (mine ? ' me' : '');
+    var time = new Date(ts).toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});
+    div.innerHTML = '<span class="who">'+esc(name)+'</span><span class="time">'+esc(time)+'</span><br>'+esc(text);
+    $('msgs').appendChild(div);
+    $('msgs').scrollTop = $('msgs').scrollHeight;
+  }
+  function addSys(text){
+    var div = document.createElement('div');
+    div.className = 'm sys'; div.textContent = text;
+    $('msgs').appendChild(div);
+    $('msgs').scrollTop = $('msgs').scrollHeight;
+  }
+  function publishPresence(){
+    if(!client || !joined) return;
+    client.publish(presPrefix + myId,
+      JSON.stringify({id:myId, name:myName, ts:Date.now()}),
+      {qos:1});
+  }
+
+  $('joinBtn').onclick = function(){
+    myName = $('name').value.trim().slice(0,30);
+    if(!myName){ $('status').textContent = 'اول اسمت رو بنویس.'; return; }
+    $('joinBtn').disabled = true;
+    $('status').textContent = 'در حال اتصال…';
+
+    client = mqtt.connect('wss://broker.emqx.io:8084/mqtt', {
+      clientId: 'chat10-' + myId,
+      protocolVersion: 4,
+      clean: true,
+      connectTimeout: 10000,
+      reconnectPeriod: 3000,
+      will: { topic: presPrefix + myId, payload: '', qos: 1 }
+    });
+
+    client.on('connect', function(){
+      client.subscribe([msgTopic, presPrefix + '+', helloTopic], {qos:1});
+      client.publish(helloTopic, myId, {qos:1});
+      if(joined){ publishPresence(); return; }
+      // Give retained presence messages a moment to arrive, then enforce the cap.
+      setTimeout(function(){
+        var others = activePeople().filter(function(p){ return p.id !== myId; });
+        if(others.length >= MAX){
+          $('status').textContent = 'اتاق پره؛ الان ۱۰ نفر داخلن. چند دقیقه دیگه دوباره امتحان کن.';
+          $('joinBtn').disabled = false;
+          client.end(true); client = null;
+          return;
+        }
+        joined = true;
+        people[myId] = {name:myName, ts:Date.now()};
+        publishPresence();
+        heartbeat = setInterval(function(){
+          people[myId] = {name:myName, ts:Date.now()};
+          publishPresence(); renderOnline();
+        }, 5000);
+        $('join').style.display = 'none';
+        $('chat').style.display = 'flex';
+        renderOnline();
+        addSys('وارد اتاق شدی. لینک رو برای بقیه بفرست.');
+        $('text').focus();
+      }, 2500);
+    });
+
+    client.on('message', function(topic, payload){
+      var raw = payload.toString();
+      if(topic === helloTopic){
+        if(joined && raw !== myId) publishPresence();
+        return;
+      }
+      if(topic.indexOf(presPrefix) === 0){
+        var id = topic.slice(presPrefix.length);
+        if(!raw){ delete people[id]; renderOnline(); return; }
+        try{
+          var p = JSON.parse(raw);
+          if(p && p.name) people[id] = {name:String(p.name).slice(0,30), ts:p.ts || Date.now()};
+        }catch(e){}
+        renderOnline();
+        return;
+      }
+      if(topic === msgTopic && joined){
+        try{
+          var m = JSON.parse(raw);
+          if(!m || !m.text || seenMsg[m.id]) return;
+          seenMsg[m.id] = 1;
+          addMsg(String(m.name||'بی‌نام').slice(0,30), String(m.text).slice(0,500),
+                 m.ts || Date.now(), m.from === myId);
+        }catch(e){}
+      }
+    });
+
+    client.on('error', function(){
+      if(!joined){
+        $('status').textContent = 'اتصال نشد. اینترنتت رو چک کن و دوباره امتحان کن.';
+        $('joinBtn').disabled = false;
+      }
+    });
+  };
+
+  $('name').addEventListener('keydown', function(e){
+    if(e.key === 'Enter') $('joinBtn').click();
+  });
+
+  $('sendbar').onsubmit = function(e){
+    e.preventDefault();
+    var text = $('text').value.trim();
+    if(!text || !client || !joined) return;
+    var m = { id: myId + '-' + Date.now(), from: myId, name: myName,
+              text: text.slice(0,500), ts: Date.now() };
+    seenMsg[m.id] = 1;
+    addMsg(myName, m.text, m.ts, true);
+    client.publish(msgTopic, JSON.stringify(m), {qos:1});
+    $('text').value = '';
+  };
+
+  $('copy').onclick = function(){
+    var link = location.href;
+    if(navigator.clipboard) navigator.clipboard.writeText(link);
+    $('copy').textContent = 'کپی شد';
+    setTimeout(function(){ $('copy').textContent = 'کپی لینک اتاق'; }, 1500);
+  };
+
+  window.addEventListener('beforeunload', function(){
+    if(client && joined){
+      client.publish(presPrefix + myId, '', {qos:1});
+    }
+  });
+})();
+</script>
+</body>
+</html>
