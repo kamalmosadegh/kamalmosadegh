@@ -2,6 +2,7 @@
 
 **I help teams whose PDF pipelines fail silently, and teams whose AI agents burn tokens.** Independent software engineer. Everything below is measured, and the failures are published too.
 
+- **Merged in microsoft/apm:** fix for the repeated `--target` flag silently dropping all but the last target — [PR #7411](https://github.com/microsoft/apm/pull/7411), merged Dec 21, 2026, with maintainer-added installed-CLI tests.
 - **pdf-slice: 84.5** in a six-tool head-to-head, **+11.5** over the best rival, **zero silent errors**. It still loses the olmOCR leg (48.3% vs Docling's 62.9%) on old-scan handwriting and tiny text. Try it: `uvx pdf-slice your-file.pdf`
 - **TokenSlim: 72.5%** LLM agent token cost cut (2,150 → 592 tokens), keeping **55/55 facts** where Headroom kept 52/55.
 
